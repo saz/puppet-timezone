@@ -14,6 +14,33 @@ describe 'timezone', type: :class do
 
       it { is_expected.to create_class('timezone') }
 
+      context 'when notify_services names an undeclared service' do
+        let(:params) { { notify_services: ['timezone-absent'] } }
+
+        it { is_expected.to compile.with_all_deps }
+      end
+
+      context 'when notify_services names a declared service' do
+        let(:params) { { notify_services: ['cron'] } }
+        let(:pre_condition) { "service { 'cron': ensure => 'running' }" }
+
+        it { is_expected.to contain_service('cron').that_subscribes_to('File[/etc/localtime]') }
+      end
+
+      context 'when notify_services names a service declared after the class' do
+        let(:params) { { notify_services: ['cron'] } }
+        let(:post_condition) { "service { 'cron': ensure => 'running' }" }
+
+        it { is_expected.to contain_service('cron').that_subscribes_to('File[/etc/localtime]') }
+      end
+
+      context 'when notify_services names a declared service and timezone_file is set' do
+        let(:params) { { notify_services: ['cron'], timezone_file: '/etc/timezone-test' } }
+        let(:pre_condition) { "service { 'cron': ensure => 'running' }" }
+
+        it { is_expected.to contain_service('cron').that_subscribes_to('File[/etc/timezone-test]') }
+      end
+
       case facts[:os]['family']
       when 'Debian'
 
