@@ -84,8 +84,8 @@ describe 'timezone', type: :class do
               it { is_expected.to contain_file('/etc/localtime').with_ensure('absent') }
             end
           end
-        when '7', '8'
-          context 'redhat/centos 7, 8' do
+        when '7', '8', '9', '10'
+          context 'with timedatectl' do
             it { is_expected.not_to contain_file('/etc/sysconfig/clock') }
             it { is_expected.to contain_file('/etc/localtime').with_ensure('link') }
             it { is_expected.to contain_exec('update_timezone').with_command('timedatectl set-timezone Etc/UTC').with_unless('timedatectl status | grep "Timezone:\|Time zone:" | grep -q Etc/UTC') }
