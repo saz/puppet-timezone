@@ -10,8 +10,6 @@ describe 'timezone', type: :class do
         facts
       end
 
-      puts "Testing #{os} (#{facts[:os]['family']})"
-
       it { is_expected.to compile.with_all_deps }
 
       it { is_expected.to create_class('timezone') }
