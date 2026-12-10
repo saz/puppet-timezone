@@ -77,7 +77,8 @@ Default value: `false`
 
 Data type: `Array[String]`
 
-List of services to notify
+Services to refresh when the timezone files change. Services that are
+not declared in the catalog are ignored, whatever the order.
 
 Default value: `[]`
 
