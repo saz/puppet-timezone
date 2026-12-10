@@ -1,4 +1,5 @@
+---
 fixtures:
   repositories:
-    stdlib: "https://github.com/puppetlabs/puppetlabs-stdlib"
-    debconf: "https://github.com/smoeding/puppet-debconf"
+    stdlib: https://github.com/puppetlabs/puppetlabs-stdlib.git
+    debconf: https://github.com/smoeding/puppet-debconf.git

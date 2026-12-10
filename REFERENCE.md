@@ -16,7 +16,7 @@ This module manages timezone settings
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 class { 'timezone':
@@ -77,7 +77,8 @@ Default value: `false`
 
 Data type: `Array[String]`
 
-List of services to notify
+Services to refresh when the timezone files change. Services that are
+not declared in the catalog are ignored, whatever the order.
 
 Default value: `[]`
 
@@ -139,4 +140,3 @@ Data type: `Optional[String]`
 
 
 Default value: `undef`
-
