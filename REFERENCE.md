@@ -16,7 +16,7 @@ This module manages timezone settings
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 class { 'timezone':
@@ -139,4 +139,3 @@ Data type: `Optional[String]`
 
 
 Default value: `undef`
-
